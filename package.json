@@ -1,0 +1,35 @@
+{
+  "name": "smartdev-toolbox",
+  "version": "1.0.0",
+  "description": "A modern developer toolbox with AI assistance - built with Tauri + Rust",
+  "main": "index.js",
+  "scripts": {
+    "tauri": "tauri",
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "build:windows": "tauri build --target x86_64-pc-windows-msvc",
+    "build:macos": "tauri build --target x86_64-apple-darwin",
+    "build:linux": "tauri build --target x86_64-unknown-linux-gnu"
+  },
+  "keywords": [
+    "developer-tools",
+    "json",
+    "base64",
+    "hash",
+    "uuid",
+    "jwt",
+    "password-generator",
+    "qr-code",
+    "tauri",
+    "rust"
+  ],
+  "author": "SmartDev Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/smartdev-toolbox.git"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^1.5.0"
+  }
+}

@@ -1,0 +1,31 @@
+[package]
+name = "smartdev-toolbox"
+version = "1.0.0"
+description = "A modern developer toolbox with AI assistance"
+authors = ["SmartDev Team"]
+license = "MIT"
+repository = "https://github.com/yourusername/smartdev-toolbox"
+edition = "2021"
+rust-version = "1.70"
+
+[build-dependencies]
+tauri-build = { version = "1.5", features = [] }
+
+[dependencies]
+tauri = { version = "1.5", features = ["shell-open", "clipboard-write-text"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+uuid = { version = "1.6", features = ["v4", "serde"] }
+chrono = { version = "0.4", features = ["serde"] }
+regex = "1.10"
+base64 = "0.21"
+sha2 = "0.10"
+md5 = "0.7"
+hex = "0.4"
+rand = "0.8"
+reqwest = { version = "0.11", features = ["json"] }
+tokio = { version = "1.35", features = ["full"] }
+
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]

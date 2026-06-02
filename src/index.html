@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartDev Toolbox</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar">
+            <div class="logo">
+                <span class="logo-icon">🧰</span>
+                <span class="logo-text">SmartDev</span>
+            </div>
+            <nav class="nav">
+                <div class="nav-section">
+                    <span class="nav-title">Converters</span>
+                    <button class="nav-item active" data-tool="json">
+                        <span class="icon">📋</span> JSON Tools
+                    </button>
+                    <button class="nav-item" data-tool="base64">
+                        <span class="icon">🔤</span> Base64
+                    </button>
+                    <button class="nav-item" data-tool="hash">
+                        <span class="icon">#️⃣</span> Hash Generator
+                    </button>
+                </div>
+                <div class="nav-section">
+                    <span class="nav-title">Generators</span>
+                    <button class="nav-item" data-tool="uuid">
+                        <span class="icon">🆔</span> UUID
+                    </button>
+                    <button class="nav-item" data-tool="password">
+                        <span class="icon">🔐</span> Password
+                    </button>
+                    <button class="nav-item" data-tool="qrcode">
+                        <span class="icon">📱</span> QR Code
+                    </button>
+                </div>
+                <div class="nav-section">
+                    <span class="nav-title">Developers</span>
+                    <button class="nav-item" data-tool="jwt">
+                        <span class="icon">🔑</span> JWT Decoder
+                    </button>
+                    <button class="nav-item" data-tool="timestamp">
+                        <span class="icon">⏰</span> Timestamp
+                    </button>
+                    <button class="nav-item" data-tool="color">
+                        <span class="icon">🎨</span> Color Converter
+                    </button>
+                </div>
+                <div class="nav-section">
+                    <span class="nav-title">Text Tools</span>
+                    <button class="nav-item" data-tool="regex">
+                        <span class="icon">🔍</span> Regex Tester
+                    </button>
+                    <button class="nav-item" data-tool="text">
+                        <span class="icon">📝</span> Text Tools
+                    </button>
+                    <button class="nav-item" data-tool="number">
+                        <span class="icon">🔢</span> Number Base
+                    </button>
+                </div>
+                <div class="nav-section">
+                    <span class="nav-title">AI Assist</span>
+                    <button class="nav-item" data-tool="ai">
+                        <span class="icon">🤖</span> AI Tools
+                    </button>
+                </div>
+            </nav>
+        </aside>
+
+        <main class="main">
+            <header class="header">
+                <h1 id="page-title">JSON Tools</h1>
+                <div class="header-actions">
+                    <button class="btn-icon" title="Settings">⚙️</button>
+                    <button class="btn-icon" title="Help">❓</button>
+                </div>
+            </header>
+
+            <div class="content">
+                <!-- JSON Tools -->
+                <div class="tool-panel active" id="json-panel">
+                    <div class="tool-section">
+                        <div class="input-group">
+                            <label>Input JSON</label>
+                            <textarea id="json-input" placeholder="Paste your JSON here..."></textarea>
+                        </div>
+                        <div class="actions">
+                            <button class="btn btn-primary" onclick="formatJSON()">Format</button>
+                            <button class="btn btn-secondary" onclick="minifyJSON()">Minify</button>
+                            <button class="btn btn-secondary" onclick="validateJSON()">Validate</button>
+                            <button class="btn btn-secondary" onclick="jsonToYaml()">To YAML</button>
+                            <button class="btn btn-ghost" onclick="copyResult('json-output')">📋 Copy</button>
+                        </div>
+                        <div class="input-group">
+                            <label>Output</label>
+                            <textarea id="json-output" readonly placeholder="Result will appear here..."></textarea>
+                        </div>
+                        <div id="json-status" class="status"></div>
+                    </div>
+                </div>
+
+                <!-- Base64 Tools -->
+                <div class="tool-panel" id="base64-panel">
+                    <div class="tool-section">
+                        <div class="tabs">
+                            <button class="tab active" data-tab="base64-encode">Encode</button>
+                            <button class="tab" data-tab="base64-decode">Decode</button>
+                        </div>
+                        <div class="tab-content active" id="base64-encode">
+                            <div class="input-group">
+                                <label>Text to Encode</label>
+                                <textarea id="base64-input-encode" placeholder="Enter text to encode..."></textarea>
+                            </div>
+                            <div class="checkbox-group">
+                                <label><input type="checkbox" id="base64-urlsafe"> URL Safe</label>
+                            </div>
+                            <button class="btn btn-primary" onclick="encodeBase64()">Encode</button>
+                        </div>
+                        <div class="tab-content" id="base64-decode">
+                            <div class="input-group">
+                                <label>Base64 to Decode</label>
+                                <textarea id="base64-input-decode" placeholder="Enter Base64 string..."></textarea>
+                            </div>
+                            <div class="checkbox-group">
+                                <label><input type="checkbox" id="base64-urlsafe-decode"> URL Safe</label>
+                            </div>
+                            <button class="btn btn-primary" onclick="decodeBase64()">Decode</button>
+                        </div>
+                        <div class="input-group">
+                            <label>Result</label>
+                            <textarea id="base64-output" readonly></textarea>
+                        </div>
+                        <button class="btn btn-ghost" onclick="copyResult('base64-output')">📋 Copy</button>
+                    </div>
+                </div>
+
+                <!-- Hash Generator -->
+                <div class="tool-panel" id="hash-panel">
+                    <div class="tool-section">
+                        <div class="input-group">
+                            <label>Input Text</label>
+                            <textarea id="hash-input" placeholder="Enter text to hash..."></textarea>
+                        </div>
+                        <div class="actions">
+                            <button class="btn btn-primary" onclick="generateHash('md5')">MD5</button>
+                            <button class="btn btn-primary" onclick="generateHash('sha256')">SHA-256</button>
+                            <button class="btn btn-primary" onclick="generateHash('sha512')">SHA-512</button>
+                        </div>
+                        <div class="hash-results">
+                            <div class="hash-item">
+                                <label>MD5</label>
+                                <div class="hash-value" id="hash-md5"></div>
+                            </div>
+                            <div class="hash-item">
+                                <label>SHA-256</label>
+                                <div class="hash-value" id="hash-sha256"></div>
+                            </div>
+                            <div class="hash-item">
+                                <label>SHA-512</label>
+                                <div class="hash-value" id="hash-sha512"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UUID Generator -->
+                <div class="tool-panel" id="uuid-panel">
+                    <div class="tool-section">
+                        <div class="uuid-display">
+                            <div class="uuid-value" id="uuid-value">Click generate to create UUID</div>
+                            <button class="btn btn-primary btn-large" onclick="generateUUID()">🎲 Generate UUID</button>
+                        </div>
+                        <div class="uuid-history" id="uuid-history">
+                            <h3>History</h3>
+                            <div class="history-list"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Password Generator -->
+                <div class="tool-panel" id="password-panel">
+                    <div class="tool-section">
+                        <div class="password-display">
+                            <div class="password-value" id="password-value">Click generate</div>
+                            <div class="password-strength" id="password-strength"></div>
+                        </div>
+                        <div class="password-options">
+                            <div class="option-row">
+                                <label>Length: <span id="password-length-value">16</span></label>
+                                <input type="range" id="password-length" min="8" max="64" value="16" oninput="updatePasswordLength()">
+                            </div>
+                            <div class="option-row">
+                                <label><input type="checkbox" id="password-uppercase" checked> Uppercase (A-Z)</label>
+                            </div>
+                            <div class="option-row">
+                                <label><input type="checkbox" id="password-lowercase" checked> Lowercase (a-z)</label>
+                            </div>
+                            <div class="option-row">
+                                <label><input type="checkbox" id="password-numbers" checked> Numbers (0-9)</label>
+                            </div>
+                            <div class="option-row">
+                                <label><input type="checkbox" id="password-symbols" checked> Symbols (!@#$...)</label>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary btn-large" onclick="generatePassword()">🔐 Generate Password</button>
+                    </div>
+                </div>
+
+                <!-- QR Code -->
+                <div class="tool-panel" id="qrcode-panel">
+                    <div class="tool-section">
+                        <div class="input-group">
+                            <label>Text or URL</label>
+                            <textarea id="qrcode-input" placeholder="Enter text or URL for QR code..."></textarea>
+                        </div>
+                        <button class="btn btn-primary" onclick="generateQRCode()">Generate QR Code</button>
+                        <div class="qrcode-display" id="qrcode-display"></div>
+                    </div>
+                </div>
+
+                <!-- JWT Decoder -->
+                <div class="tool-panel" id="jwt-panel">
+                    <div class="tool-section">
+                        <div class="input-group">
+                            <label>JWT Token</label>
+                            <textarea id="jwt-input" placeholder="Paste JWT token here..."></textarea>
+                        </div>
+                        <button class="btn btn-primary" onclick="decodeJWT()">Decode</button>
+                        <div class="jwt-parts" id="jwt-parts">
+                            <div class="jwt-part">
+                                <label>Header</label>
+                                <pre id="jwt-header"></pre>
+                            </div>
+                            <div class="jwt-part">
+                                <label>Payload</label>
+                                <pre id="jwt-payload"></pre>
+                            </div>
+                            <div class="jwt-part">
+                                <label>Signature</label>
+                                <pre id="jwt-signature"></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Timestamp -->
+                <div class="tool-panel" id="timestamp-panel">
+                    <div class="tool-section">
+                        <div class="timestamp-current">
+                            <div class="timestamp-value" id="current-timestamp"></div>
+                            <button class="btn btn-secondary" onclick="refreshTimestamp()">Refresh</button>
+                        </div>
+                        <div class="timestamp-converter">
+                            <h3>Convert Timestamp</h3>
+                            <div class="input-row">
+                                <input type="number" id="timestamp-input" placeholder="Enter timestamp">
+                                <select id="timestamp-unit">
+                                    <option value="seconds">Seconds</option>
+                                    <option value="milliseconds">Milliseconds</option>
+                                    <option value="microseconds">Microseconds</option>
+                                </select>
+                                <button class="btn btn-primary" onclick="convertTimestamp()">Convert</button>
+                            </div>
+                            <div class="timestamp-result" id="timestamp-result"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Color Converter -->
+                <div class="tool-panel" id="color-panel">
+                    <div class="tool-section">
+                        <div class="color-picker-section">
+                            <input type="color" id="color-picker" value="#3b82f6" onchange="updateColorFromPicker()">
+                            <div class="color-inputs">
+                                <div class="input-row">
+                                    <label>HEX</label>
+                                    <input type="text" id="color-hex" value="#3b82f6" onchange="convertColor('hex')">
+                                </div>
+                                <div class="input-row">
+                                    <label>RGB</label>
+                                    <input type="text" id="color-rgb" value="rgb(59, 130, 246)" onchange="convertColor('rgb')">
+                                </div>
+                                <div class="input-row">
+                                    <label>HSL</label>
+                                    <input type="text" id="color-hsl" value="hsl(217, 91%, 60%)" readonly>
+                                </div>
+                                <div class="input-row">
+                                    <label>CMYK</label>
+                                    <input type="text" id="color-cmyk" readonly>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="color-preview" id="color-preview"></div>
+                    </div>
+                </div>
+
+                <!-- Regex Tester -->
+                <div class="tool-panel" id="regex-panel">
+                    <div class="tool-section">
+                        <div class="input-group">
+                            <label>Regular Expression</label>
+                            <input type="text" id="regex-pattern" placeholder="Enter regex pattern...">
+                        </div>
+                        <div class="input-group">
+                            <label>Test Text</label>
+                            <textarea id="regex-text" placeholder="Enter text to test against..."></textarea>
+                        </div>
+                        <div class="actions">
+                            <button class="btn btn-primary" onclick="testRegex()">Test</button>
+                            <button class="btn btn-secondary" onclick="showCommonPatterns()">Common Patterns</button>
+                        </div>
+                        <div class="regex-results" id="regex-results"></div>
+                    </div>
+                </div>
+
+                <!-- Text Tools -->
+                <div class="tool-panel" id="text-panel">
+                    <div class="tool-section">
+                        <div class="input-group">
+                            <label>Input Text</label>
+                            <textarea id="text-input" placeholder="Enter your text..."></textarea>
+                        </div>
+                        <div class="text-actions">
+                            <div class="action-group">
+                                <span>Case:</span>
+                                <button class="btn btn-small" onclick="convertCase('upper')">UPPER</button>
+                                <button class="btn btn-small" onclick="convertCase('lower')">lower</button>
+                                <button class="btn btn-small" onclick="convertCase('title')">Title Case</button>
+                                <button class="btn btn-small" onclick="convertCase('camel')">camelCase</button>
+                            </div>
+                            <div class="action-group">
+                                <span>Escape:</span>
+                                <button class="btn btn-small" onclick="escapeText('json')">JSON</button>
+                                <button class="btn btn-small" onclick="escapeText('html')">HTML</button>
+                                <button class="btn btn-small" onclick="escapeText('url')">URL</button>
+                            </div>
+                            <div class="action-group">
+                                <span>Tools:</span>
+                                <button class="btn btn-small" onclick="countText()">Count</button>
+                                <button class="btn btn-small" onclick="reverseText()">Reverse</button>
+                                <button class="btn btn-small" onclick="removeDuplicates()">Remove Duplicates</button>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label>Output</label>
+                            <textarea id="text-output" readonly></textarea>
+                        </div>
+                        <div class="text-stats" id="text-stats"></div>
+                    </div>
+                </div>
+
+                <!-- Number Base -->
+                <div class="tool-panel" id="number-panel">
+                    <div class="tool-section">
+                        <div class="base-converter">
+                            <div class="input-row">
+                                <label>Number</label>
+                                <input type="text" id="number-input" placeholder="Enter number">
+                            </div>
+                            <div class="input-row">
+                                <label>From Base</label>
+                                <select id="from-base">
+                                    <option value="2">Binary (2)</option>
+                                    <option value="8">Octal (8)</option>
+                                    <option value="10" selected>Decimal (10)</option>
+                                    <option value="16">Hexadecimal (16)</option>
+                                    <option value="36">Base36 (36)</option>
+                                </select>
+                            </div>
+                            <div class="input-row">
+                                <label>To Base</label>
+                                <select id="to-base">
+                                    <option value="2" selected>Binary (2)</option>
+                                    <option value="8">Octal (8)</option>
+                                    <option value="10">Decimal (10)</option>
+                                    <option value="16">Hexadecimal (16)</option>
+                                    <option value="36">Base36 (36)</option>
+                                </select>
+                            </div>
+                            <button class="btn btn-primary" onclick="convertBase()">Convert</button>
+                            <div class="base-result" id="base-result"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Tools -->
+                <div class="tool-panel" id="ai-panel">
+                    <div class="tool-section">
+                        <div class="ai-tabs">
+                            <button class="tab active" data-tab="ai-explain">Explain Code</button>
+                            <button class="tab" data-tab="ai-json">JSON Schema</button>
+                            <button class="tab" data-tab="ai-sql">Format SQL</button>
+                        </div>
+                        <div class="tab-content active" id="ai-explain">
+                            <div class="input-group">
+                                <label>Code to Explain</label>
+                                <textarea id="ai-code-input" placeholder="Paste code here for explanation..."></textarea>
+                            </div>
+                            <div class="input-row">
+                                <select id="ai-language">
+                                    <option value="auto">Auto-detect</option>
+                                    <option value="rust">Rust</option>
+                                    <option value="javascript">JavaScript</option>
+                                    <option value="python">Python</option>
+                                    <option value="go">Go</option>
+                                    <option value="java">Java</option>
+                                </select>
+                                <button class="btn btn-primary" onclick="explainCode()">Explain</button>
+                            </div>
+                            <div class="ai-output" id="ai-explain-output"></div>
+                        </div>
+                        <div class="tab-content" id="ai-json">
+                            <div class="input-group">
+                                <label>Description</label>
+                                <textarea id="ai-json-input" placeholder="Describe the JSON structure you need..."></textarea>
+                            </div>
+                            <button class="btn btn-primary" onclick="generateJSONSchema()">Generate Schema</button>
+                            <pre id="ai-json-output"></pre>
+                        </div>
+                        <div class="tab-content" id="ai-sql">
+                            <div class="input-group">
+                                <label>SQL Query</label>
+                                <textarea id="ai-sql-input" placeholder="Paste SQL to format..."></textarea>
+                            </div>
+                            <button class="btn btn-primary" onclick="formatSQL()">Format SQL</button>
+                            <pre id="ai-sql-output"></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
